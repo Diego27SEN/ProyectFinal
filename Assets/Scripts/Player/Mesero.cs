@@ -9,11 +9,10 @@ public class Mesero : MonoBehaviour
 
     private void Update()
     {
-<<<<<<< HEAD
+
         Cooldawn();
-=======
+
         controllerMesero.MovePlayer();
->>>>>>> e6d524187421686bc29df751077e817bae0078b9
         Contador();
         Cooldawn();
     }

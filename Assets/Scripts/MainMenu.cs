@@ -3,7 +3,6 @@ using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
-    public GameManager gameManager;
     public GameObject optionsMenu;
     public GameObject mainMenu;
 
@@ -21,7 +20,7 @@ public class MainMenu : MonoBehaviour
 
     public void PlayGame()
     {
-        gameManager.StartGame();
+        SceneManager.LoadScene("Restaurante");
     }
 
     public void QuitGame()

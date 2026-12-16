@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 public class GameManager : MonoBehaviour
 
 {
@@ -27,31 +26,20 @@ public class GameManager : MonoBehaviour
 
     void UpdateGameState()
     {
-        mainMenu.SetActive(false);
-        optionsMenu.SetActive(false);
-        gameUI.SetActive(false);
-        winScreen.SetActive(false);
-        loseScreen.SetActive(false);
+        if (mainMenu != null)
+            mainMenu.SetActive(state == GameState.Start);
 
+        if (optionsMenu != null)
+            optionsMenu.SetActive(false);
 
-        switch (state)
-        {
-            case GameState.Start:
-                mainMenu.SetActive(true);
-                break;
+        if (gameUI != null)
+            gameUI.SetActive(state == GameState.Playing);
 
-            case GameState.Playing:
-                gameUI.SetActive(true);
-                break;
+        if (winScreen != null)
+            winScreen.SetActive(state == GameState.Win);
 
-            case GameState.Win:
-                winScreen.SetActive(true);
-                break;
-
-            case GameState.Lose:
-                loseScreen.SetActive(true);
-                break;
-        }
+        if (loseScreen != null)
+            loseScreen.SetActive(state == GameState.Lose);
     }
 
     //  botones

@@ -12,6 +12,7 @@ public class ControllerMesero : MonoBehaviour
     private float degree = 90;
     [SerializeField] private float moveSpeed = 3f;
     [SerializeField] private Mesero mesero;
+    [SerializeField] private Animator movementAnimator;
 
     private string pedidoActualMesero;
 
@@ -65,6 +66,13 @@ public class ControllerMesero : MonoBehaviour
     public void MovePlayer()
     {
         transform.position += (Vector3)moveInput * moveSpeed * Time.deltaTime;
+
+        if (movementAnimator != null)
+        {
+            movementAnimator.SetFloat("Horizontal", moveInput.x);
+            movementAnimator.SetFloat("Vertical", moveInput.y);
+            movementAnimator.SetFloat("Speed", moveInput.sqrMagnitude);
+        }
     }
 
     private void OnInteract(InputAction.CallbackContext context)
